@@ -12,7 +12,6 @@ import { generateTemporaryPassword } from "../../lib/temporary-password";
 import { INACTIVE_CLASS_MUTATION_ERROR } from "../../lib/access-control";
 import type { PasswordResetActionState, StudentRosterActionState } from "./roster-state";
 
-
 async function requireManagedClass(classId: number) {
   const { selectedUser } = await getCurrentUserState();
   if (!selectedUser || !canAccessStudentManagement(selectedUser)) throw new Error("Staff access is required.");
