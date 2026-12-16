@@ -10,20 +10,7 @@ import { removeOwnedProfileImage } from "../../lib/local-media";
 import { applyStudentPasswordReset, canAccessStudentManagement, existingAccountEnrollmentError, moderatableStudentProfileWhere, resettableStudentWhere } from "../../lib/student-management";
 import { generateTemporaryPassword } from "../../lib/temporary-password";
 import { INACTIVE_CLASS_MUTATION_ERROR } from "../../lib/access-control";
-
-export type StudentRosterActionState = { error: string | null; success: string | null };
-export const initialStudentRosterActionState: StudentRosterActionState = { error: null, success: null };
-
-export type PasswordResetActionState = {
-  error: string | null;
-  temporaryPassword: string | null;
-  studentName: string | null;
-};
-export const initialPasswordResetActionState: PasswordResetActionState = {
-  error: null,
-  temporaryPassword: null,
-  studentName: null,
-};
+import type { PasswordResetActionState, StudentRosterActionState } from "./roster-state";
 
 async function requireManagedClass(classId: number) {
   const { selectedUser } = await getCurrentUserState();

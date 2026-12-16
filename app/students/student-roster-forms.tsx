@@ -1,9 +1,11 @@
 "use client";
 
 import { useActionState } from "react";
-import { enrollStudentByEmail, initialPasswordResetActionState, initialStudentRosterActionState, removeStudentEnrollment, resetStudentPassword, resetStudentProfileImage } from "./actions";
+import { enrollStudentByEmail, removeStudentEnrollment, resetStudentPassword, resetStudentProfileImage } from "./actions";
+import { initialPasswordResetActionState, initialStudentRosterActionState } from "./roster-state";
+import type { StudentRosterActionState } from "./roster-state";
 
-function Result({ state }: { state: typeof initialStudentRosterActionState }) {
+function Result({ state }: { state: StudentRosterActionState }) {
   if (!state.error && !state.success) return null;
   return <p role="status" className={`mt-3 text-sm font-medium ${state.error ? "text-red-700" : "text-emerald-700"}`}>{state.error ?? state.success}</p>;
 }
